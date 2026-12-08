@@ -399,14 +399,44 @@ The 13 additional UTF-8 translations are integrated from the 1.5.0 baseline. Ret
 
 ### Advanced log analytics (1.6.0)
 
-Related core issue: [Geeklog #1331](https://github.com/Geeklog-Core/geeklog/issues/1331). Core owns log production and HTTP responses; Monitor owns advanced analysis.
+Status: **planned**. Related core issue: [Geeklog #1331](https://github.com/Geeklog-Core/geeklog/issues/1331). Core owns log production, timestamp standards, sanitization and HTTP/resource handling; Monitor owns advanced analysis and remains compatible with older Geeklog versions. No dependency on Geeklog 2.2.4 for the initial analyzer.
 
-- [ ] Analyze 404.log and error.log using bounded, site-scoped reads and support legacy and ISO 8601 timestamps.
-- [ ] Classify possible internal broken links, missing externally linked content, standard resource discovery, suspicious probes and unknown requests; treat referrer and user agent as untrusted.
-- [ ] Add daily/weekly/monthly counts, trends, filters and recurring URL/referrer groups, with clear coverage limits.
-- [ ] Surface actionable recommendations and configurable transition-based alerts; never suppress underlying security events or automatically ban, redirect or delete.
-- [ ] Extend monitor.logs.summary with permission-checked read-only aggregates; preserve compatibility for existing consumers.
-- [ ] Test large/rotated logs, malformed entries, output escaping, privacy and site isolation; maintain supported Geeklog/PHP runtime compatibility.
+#### P1 — Collection and classification
+
+- [ ] Extend the existing Logs view, initially for `404.log` and `error.log`, then optionally `access.log`, `spamx.log`, `recaptcha.log` and other explicitly allowlisted plugin logs.
+- [ ] Parse legacy localized timestamps (including malformed month abbreviations where unambiguous) and ISO 8601 with timezone; flag unknown formats and do not invent timestamps.
+- [ ] Classify 404s as potential internal broken links, external/missing content, standard resource discovery (sitemap, feeds, favicons, well-known files), suspicious probes (e.g. shell/webshell), and unknown; do not infer intent or verified bot identity from a user agent or referrer alone.
+- [ ] Normalize and group URLs without losing meaningful distinctions; redact sensitive query values and avoid exposing credentials or tokens.
+- [ ] Classify PHP errors by severity and recurring signature, with source file/line when available; distinguish fatal errors, warnings, deprecations and notices.
+- [ ] Preserve underlying logs and legitimate 404 responses; classification must not suppress security evidence.
+
+#### P1 — Dashboard and actionable diagnostics
+
+- [ ] Add summary counters and trends for daily, weekly, monthly and custom periods; show counts by category, severity, source and log type.
+- [ ] Rank recurrent URLs, referrers and error signatures; display occurrence count and first/last observed time.
+- [ ] Filter by period, log, category, severity, URL/referrer and text; paginate results and provide drill-down into safely escaped original entries.
+- [ ] Highlight potential internal broken links (including malformed article IDs such as `/article.php/null`), recurring application errors, abnormal log growth and suspicious request patterns.
+- [ ] Recommend investigation, link correction, resource alias or redirect only when appropriate; never automatically create redirects, ban clients, delete entries or modify content.
+- [ ] Make the dashboard useful at a glance, with explicit distinction between no events, unavailable logs, incomplete history and parsing failures.
+- [ ] Provide an optional sanitized CSV or diagnostic-report export, permission-checked and protected against spreadsheet formula injection.
+
+#### P2 — History, performance and alerts
+
+- [ ] Use bounded, site-scoped incremental processing with cached aggregates and scheduled tasks; do not rescan all logs on every dashboard request.
+- [ ] Handle rotation, truncation, missing files, partial writes and repeated jobs without double counting; record coverage, last successful scan and stale-data status.
+- [ ] Define configurable retention and storage limits with privacy-conscious aggregation and no cross-site mixing; use Monitor 1.6.0 persistent storage conventions.
+- [ ] Detect spikes against a rolling baseline and configurable thresholds; notify on state transitions with cooldown, deduplication and optional recovery notifications.
+- [ ] Integrate optional Hello notifications and Ban recommendations through existing capability boundaries; no automatic enforcement or dependency on either plugin.
+- [ ] Extend `monitor.logs.summary` with bounded, permission-checked read-only aggregates, preserving backwards compatibility for Eclipse, Hub and Agent.
+
+#### Validation
+
+- [ ] Use the 15-event 404 sample from en.telechargerfacile.fr (6–7 December 2026) as an anonymized regression fixture: 2 article URLs, 10 standard resource requests and 3 exploration requests.
+- [ ] Test large and rotated logs, malformed timestamps, malicious control characters, XSS and CSV injection, permissions, privacy, site isolation and processing limits.
+- [ ] Validate on supported Geeklog/PHP versions, including operation without the future core #1331 changes; keep core 2.2.4 interoperability tests separate.
+- [ ] Verify UI translations and placeholder parity, document configuration, alert behavior, limitations and retention.
+
+### Other post-1.5 diagnostics
 
 - [ ] add a provider-aware SEO diagnostic view for missing, unusually short/long or duplicate metadata without hard-coding third-party plugin SQL;
 - [ ] add language-package diagnostics for missing/incomplete files and placeholder mismatches by reusing shared language-audit conventions;
