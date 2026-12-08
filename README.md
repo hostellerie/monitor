@@ -2,7 +2,7 @@
 
 Monitor is being modernized as the Geeklog plugin for **site health, diagnostics, operational security monitoring, alerts and actionable recommendations**.
 
-The `monitor-1.5.0` branch is a development branch and should be tested before production deployment.
+The published 1.5.0 baseline is maintained on `master`. Active development is on `develop-1.6.0`; test this branch before production deployment.
 
 ## Monitor 1.5.0 direction
 
@@ -72,6 +72,12 @@ The plugin declares the shared capabilities:
 The data remains owned and calculated by Monitor. Consumers use Geeklog's service dispatcher instead of reading Monitor tables, snapshots or files directly. See [docs/SERVICES.md](docs/SERVICES.md).
 
 A static `plugin.json` manifest also exposes Monitor identity, icon and minimum Geeklog/PHP requirements without executing plugin code.
+
+## Languages
+
+Monitor 1.5.0 includes UTF-8 translations for English plus Chinese Simplified, Chinese Traditional, French Canada, French France, German, German Formal, Hebrew, Italian, Japanese, Persian, Russian, Spanish and Spanish Argentina.
+
+The translated files are kept in key and placeholder parity with the canonical English language file through CI checks.
 
 ## Development notes
 

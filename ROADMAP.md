@@ -334,6 +334,7 @@ A dedicated updater/deployment component remains preferable to rebuilding deploy
 - [x] adapt GitHub tag-cache freshness to authentication state (4 h anonymous, 1 h authenticated) while preserving explicit refresh;
 - [x] sort Discover plugins alphabetically;
 - [x] keep dist limited to the current installable archive and make concurrent archive publication safe.
+- [x] integrate the completed 13-language UTF-8 set from the historical `lang` branch on top of the merged 1.5.0 baseline, with key/placeholder parity checks;
 
 ## Geeklog 2.2.2 persistent data safeguard (implemented on develop-1.6.0)
 
@@ -392,17 +393,20 @@ Investigate anomalous server/application activity affecting Geeklog, including l
 
 ## Post-1.5 diagnostic roadmap
 
-### Language integration for the next release
+### Language integration
 
-The existing `lang` branch contains a completed set of additional UTF-8 language files that must be integrated into the next Monitor release, but the branch must not be merged wholesale because it predates much of the 1.5.0 work.
+The 13 additional UTF-8 translations are integrated from the 1.5.0 baseline. Retain language key and placeholder parity checks in CI.
 
-- [ ] rebase the language work onto the post-1.5.0 `master` baseline by copying/cherry-picking only the language files;
-- [ ] include the 13 completed translations from the `lang` branch: Chinese Simplified, Chinese Traditional, French Canada, French France, German, German Formal, Hebrew, Italian, Japanese, Persian, Russian, Spanish and Spanish Argentina;
-- [ ] verify key parity against the canonical English language file;
-- [ ] verify placeholders and format specifiers;
-- [ ] verify UTF-8 encoding and PHP syntax;
-- [ ] extend CI so future language drift or missing required files is detected automatically;
-- [ ] mention the added languages in the next release notes and README.
+### Advanced log analytics (1.6.0)
+
+Related core issue: [Geeklog #1331](https://github.com/Geeklog-Core/geeklog/issues/1331). Core owns log production and HTTP responses; Monitor owns advanced analysis.
+
+- [ ] Analyze 404.log and error.log using bounded, site-scoped reads and support legacy and ISO 8601 timestamps.
+- [ ] Classify possible internal broken links, missing externally linked content, standard resource discovery, suspicious probes and unknown requests; treat referrer and user agent as untrusted.
+- [ ] Add daily/weekly/monthly counts, trends, filters and recurring URL/referrer groups, with clear coverage limits.
+- [ ] Surface actionable recommendations and configurable transition-based alerts; never suppress underlying security events or automatically ban, redirect or delete.
+- [ ] Extend monitor.logs.summary with permission-checked read-only aggregates; preserve compatibility for existing consumers.
+- [ ] Test large/rotated logs, malformed entries, output escaping, privacy and site isolation; maintain supported Geeklog/PHP runtime compatibility.
 
 - [ ] add a provider-aware SEO diagnostic view for missing, unusually short/long or duplicate metadata without hard-coding third-party plugin SQL;
 - [ ] add language-package diagnostics for missing/incomplete files and placeholder mismatches by reusing shared language-audit conventions;
