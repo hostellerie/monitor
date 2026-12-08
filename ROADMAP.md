@@ -429,6 +429,16 @@ Status: **planned**. Related core issue: [Geeklog #1331](https://github.com/Geek
 - [ ] Integrate optional Hello notifications and Ban recommendations through existing capability boundaries; no automatic enforcement or dependency on either plugin.
 - [ ] Extend `monitor.logs.summary` with bounded, permission-checked read-only aggregates, preserving backwards compatibility for Eclipse, Hub and Agent.
 
+#### P1 — Multisite 404 investigation (8 December 2026)
+
+- [ ] Separate missing editorial images, malformed article/page routes, Apple touch icons, conventional RSS/sitemap discovery, nested WordPress manifest probes and shell/webshell probes; retain unknown and ambiguous categories.
+- [ ] Group repeated requests by site/host, URL, referrer and optionally validated client IP, with privacy-safe identifiers and bounded retention; distinguish reported referrer from verified internal link.
+- [ ] Highlight cross-site referrers and image paths, literal ellipses or possible truncation, and repeated missing assets. Never guess the replacement URL.
+- [ ] Optionally import explicitly configured, readable per-site Apache logs (including 403 responses blocked before Geeklog); separate source coverage and avoid double-counting correlated events. Never assume access on shared hosting.
+- [ ] Compare equivalent before/after periods and category rates, distinguishing blocked requests from corrected resources; preserve genuine 404s and security evidence.
+- [ ] Provide actionable, review-only suggestions for content repair, exact server filters or per-site Routing Manager redirects ([Geeklog #1332](https://github.com/Geeklog-Core/geeklog/issues/1332)); no automatic enforcement or .htaccess writes.
+- [ ] Add an anonymized regression fixture based on libre-office.fr, 6–7 December 2026: 138 events, including 46 nested WordPress manifest probes, 24 ambiguous directory probes, 4 shell/webshell probes, 28 Apple icon requests and 10 missing article-image requests. Test grouping and classification without trusting user-agent identity.
+
 #### Validation
 
 - [ ] Use the 15-event 404 sample from en.telechargerfacile.fr (6–7 December 2026) as an anonymized regression fixture: 2 article URLs, 10 standard resource requests and 3 exploration requests.
