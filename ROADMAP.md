@@ -426,8 +426,8 @@ Status: **planned**. Related core issue: [Geeklog #1331](https://github.com/Geek
 - [ ] Handle rotation, truncation, missing files, partial writes and repeated jobs without double counting; record coverage, last successful scan and stale-data status.
 - [ ] Define configurable retention and storage limits with privacy-conscious aggregation and no cross-site mixing; use Monitor 1.6.0 persistent storage conventions.
 - [ ] Detect spikes against a rolling baseline and configurable thresholds; notify on state transitions with cooldown, deduplication and optional recovery notifications.
-- [ ] Integrate optional Hello notifications and Ban recommendations through existing capability boundaries; no automatic enforcement or dependency on either plugin.
-- [ ] Extend `monitor.logs.summary` with bounded, permission-checked read-only aggregates, preserving backwards compatibility for Eclipse, Hub and Agent.
+- [ ] Integrate optional Hello notifications and Ban recommendations through existing capability boundaries; no automatic enforcement or dependency on either plugin. Reuse the existing Ban adapter and native service mechanism rather than a new integration framework. Monitor owns historical diagnostics and review-only evidence; Ban owns enforcement, policy and real-time security counters.
+- [ ] Extend `monitor.logs.summary` with bounded, permission-checked read-only aggregates, preserving backwards compatibility for Eclipse, Hub and Agent. Use scheduled/cached classified log evidence, with source, time window, freshness, coverage and explicit unavailable status. Reuse this service for optional Ban diagnostics; add a separate capability only if a demonstrated need cannot fit the existing service. No raw log exchange, synchronous log scanning for Ban, duplicate GUS traffic collection, cross-site access, or new registry/broker. Overlapping observations must not be summed; keep recommendations review-only.
 
 #### P1 — Multisite 404 investigation
 
