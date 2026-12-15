@@ -1,5 +1,18 @@
 # Monitor 1.5.0 Roadmap
 
+## Forward architecture — Monitor 1.6 and beyond
+
+Proposed direction for coordination with Geeklog Core maintainers; no Core implementation or release commitment is implied.
+
+Monitor remains an optional, specialized observability plugin. Prefer progressively moving generic extension-management responsibilities to Geeklog Core rather than making Monitor a bundled Core plugin.
+
+- Core should own installed plugin/theme inventory, official catalog discovery, metadata/cache, version and dependency checks, compatibility and extension-management APIs/UI.
+- The native Updater should own trusted package retrieval, signature verification, explicit installation/update operations for Core, plugins and themes, backups, migration, rollback and audit logs. Preserve user configuration, theme customizations and multisite isolation.
+- Monitor should own site health, diagnostics, bounded log analysis, event correlation, performance/resource observations, scheduled-task health, alerts, reports and recommendations. Ban retains enforcement; GUS retains its collection responsibilities where applicable.
+- Reuse existing plugin.json manifests and catalog code; audit contracts before extracting services. Consume Core capabilities when available, with capability detection and backward-compatible fallback on older supported installations. Keep existing read-only catalog/status functionality and service contracts until replacements are validated; do not reintroduce executable deployment in Monitor.
+- After Geeklog 2.2.3 final, consolidate the official compatibility registry and audit shared services. Subsequent Core releases may progressively adopt extension management and plugin/theme updates; exact milestones require upstream agreement. Monitor 1.6.0 security/diagnostic work and existing release gates remain independent of this migration.
+- Verify runtime support policy separately; historical compatibility claims below are not expanded by this roadmap. Test API parity, missing Core capabilities, upgrade/retry, permissions, CSRF, privacy and multisite behavior before retiring any legacy implementation.
+
 ## Vision
 
 Monitor 1.5.0 builds on the 1.4.0 modernization baseline with reliability, configuration UX and plugin-catalog improvements.
