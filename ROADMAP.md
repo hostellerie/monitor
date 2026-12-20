@@ -345,6 +345,21 @@ A dedicated updater/deployment component remains preferable to rebuilding deploy
 
 # Phase 10 - Scheduled tasks (P1)
 
+## Configurable log report frequency — request 2026-12-20
+
+Verified in `lib/MonitorLogRotation.php`: `MONITOR_LOG_rotateDaily()` calls `MONITOR_LOG_sendDailySummary()` after successful daily rotation; no weekly/monthly frequency selection in this path.
+
+- [ ] Add native configuration for disabled, daily (preserve existing default), weekly and monthly email reports.
+- [ ] Keep daily rotation and retention independent from reporting frequency.
+- [ ] Aggregate completed previous calendar week/month archives: log sizes, line counts, issue counts, recurring patterns and links to archives. Flag missing archives and bounded/truncated scans; ensure retention covers reporting period or warn.
+- [ ] Persist per-site reporting state, prevent duplicate sends, handle missed scheduled runs and delivery failures; test calendar boundaries and multisite isolation.
+- [ ] Add translated configuration labels and migration tests; preserve existing recipients and non-destructive reporting.
+- [ ] Evaluate critical alerts independently of digest frequency (proposal, not yet approved).
+
+Documentation only; implementation deferred until after the Sri Lanka trip and release prioritization.
+
+
+
 Current scheduled work includes bounded legacy-observation cleanup and diagnostic table checks.
 
 - [x] remove destructive log-email/clear behaviour;
